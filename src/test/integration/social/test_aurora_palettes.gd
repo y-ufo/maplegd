@@ -311,8 +311,7 @@ func test_a_refused_palette_is_kept() -> void:
 	assert_true(ann.character.inventory.has(Palettes.MYSTERY_PALETTE))
 
 
-## The exchange coupons hand over what they promise. The Turkey deals (2026-11-23) rotated out before the clone
-## listed them, so only their coupons are built; the holiday ones (2026-12-09) are on the shop's menu as well.
+## Seasonal coupons remain redeemable after their offers leave the stamp shop.
 func test_the_exchange_coupons_give_what_they_promise() -> void:
 	var priced: Dictionary[int, int] = { }
 	for good: Array in AuroraStampShopScript.GOODS:
@@ -322,10 +321,10 @@ func test_the_exchange_coupons_give_what_they_promise() -> void:
 		[2430066, 0, 5000018],
 		[2430067, 0, 1802010],
 		[2430068, 0, 3015043],
-		[AuroraStampShopScript.GREEN_CHAIR_COUPON, 150, 3015050],
-		[AuroraStampShopScript.RED_CHAIR_COUPON, 150, 3015051],
-		[AuroraStampShopScript.TREE_COUPON, 200, 5010009],
-		[AuroraStampShopScript.SNOWMAN_COUPON, 200, 5010010],
+		[2430075, 0, 3015050],
+		[2430076, 0, 3015051],
+		[2430077, 0, 5010009],
+		[2430078, 0, 5010010],
 	]:
 		var coupon: int = int(deal[0])
 		assert_eq(priced.get(coupon, 0), int(deal[1]), "coupon %d costs its stamps" % coupon)
