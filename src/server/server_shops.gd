@@ -168,7 +168,11 @@ static func _buy(session: ClientSession, message: Dictionary) -> int:
 		return ShopPackets.UNKNOWN_ERROR
 	if cost > stats.meso:
 		return ShopPackets.NO_MESOS
-	if GameServer.give_item(session, row.item_id, count).is_empty():
+	if session.character.shop_npc == NewYearHill.SHOP:
+		var result: int = NewYearHill.purchase(session, row.item_id, count)
+		if result != ShopPackets.OK:
+			return result
+	elif GameServer.give_item(session, row.item_id, count).is_empty():
 		return ShopPackets.INVENTORY_FULL
 	session.character.add_mesos(-cost)
 	session.send_to_client(CharacterPackets.stat_changed(session.character.get_stat_values(["meso"])))

@@ -18,6 +18,7 @@ const INVENTORY_FULL: int = 9
 const TOO_MANY_MESOS: int = 13
 const UNDER_LEVEL: int = 21
 const OVER_LEVEL: int = 22
+const LIMIT_REACHED: int = 23
 const UNKNOWN_ERROR: int = 28
 
 

@@ -28,10 +28,10 @@ const START_QUEST: int = 62
 const START_CITIZENSHIP: int = 80
 ## A pool quest (RecurringQuestGroup) the server isn't offering now.
 const START_NOT_OFFERED: int = 81
-## The permanent event quests: A New Adventure Awaits and The Marks We Leave Behind with its six pages
+## Permanent events include New Year's Celebration, A New Adventure Awaits and The Marks We Leave Behind
 ## (600004-600010). Arwen's chain (500000-500002) and Moon Bunny's Rice Cake (500015, a timed event with its party
 ## quest) are dropped, by choice: their quests are skipped events.
-const PERMANENT_EVENTS: Array[int] = [500008]
+const PERMANENT_EVENTS: Array[int] = [500008, 500030]
 const JOURNAL_FIRST: int = 600004
 const JOURNAL_LAST: int = 600010
 ## Event quests held back until their content is in the clone (by choice), never offered or startable: A New

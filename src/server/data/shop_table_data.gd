@@ -28,9 +28,11 @@ static func is_shop(npc_id: int) -> bool:
 
 ## The goods of shop NPC [param npc_id] ([ShopItemData]s), empty when it has no shop.
 func get_goods(npc_id: int) -> Array:
+	if npc_id == NewYearHill.SHOP:
+		return NewYearHill.goods()
 	return shops.get(npc_id, [])
 
 
 ## Whether NPC [param npc_id] runs a shop.
 func has_shop(npc_id: int) -> bool:
-	return shops.has(npc_id)
+	return npc_id == NewYearHill.SHOP or shops.has(npc_id)

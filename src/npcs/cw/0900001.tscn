@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://life/npc.gd" id="1_rdd6g"]
+[ext_resource type="Texture2D" path="res://assets_cw/npc/0900001.png" id="2_kyflc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2_kyflc")
+region = Rect2(1, 1, 46, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+atlas = ExtResource("2_kyflc")
+region = Rect2(1, 143, 46, 69)
+
+[sub_resource type="Animation" id="Animation_f7fm5"]
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("AtlasTexture_7")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-23, -69)]
+}
+metadata/properties = {
+"special": 1
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("2_kyflc")
+region = Rect2(97, 1, 46, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("2_kyflc")
+region = Rect2(1, 72, 46, 69)
+
+[sub_resource type="Animation" id="Animation_hgafs"]
+length = 4.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("AtlasTexture_3"), SubResource("AtlasTexture_4"), SubResource("AtlasTexture_3"), SubResource("AtlasTexture_4"), SubResource("AtlasTexture_3"), SubResource("AtlasTexture_4"), SubResource("AtlasTexture_3"), SubResource("AtlasTexture_4"), SubResource("AtlasTexture_3"), SubResource("AtlasTexture_4"), SubResource("AtlasTexture_3"), SubResource("AtlasTexture_4"), SubResource("AtlasTexture_3"), SubResource("AtlasTexture_4"), SubResource("AtlasTexture_3"), SubResource("AtlasTexture_4"), SubResource("AtlasTexture_3"), SubResource("AtlasTexture_4")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69)]
+}
+metadata/properties = {
+"speak": {
+"0": "n0",
+"1": "n1"
+}
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("2_kyflc")
+region = Rect2(49, 72, 46, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = ExtResource("2_kyflc")
+region = Rect2(97, 72, 46, 69)
+
+[sub_resource type="Animation" id="Animation_t3wlf"]
+length = 4.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("AtlasTexture_5"), SubResource("AtlasTexture_6"), SubResource("AtlasTexture_5"), SubResource("AtlasTexture_6"), SubResource("AtlasTexture_5"), SubResource("AtlasTexture_6"), SubResource("AtlasTexture_5"), SubResource("AtlasTexture_6"), SubResource("AtlasTexture_5"), SubResource("AtlasTexture_6"), SubResource("AtlasTexture_5"), SubResource("AtlasTexture_6"), SubResource("AtlasTexture_5"), SubResource("AtlasTexture_6"), SubResource("AtlasTexture_5"), SubResource("AtlasTexture_6"), SubResource("AtlasTexture_5"), SubResource("AtlasTexture_6")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69)]
+}
+metadata/properties = {
+"speak": {
+"0": "n0",
+"1": "n1"
+}
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("2_kyflc")
+region = Rect2(49, 1, 46, 69)
+
+[sub_resource type="Animation" id="Animation_yorgu"]
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.35, 2.5, 4.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("AtlasTexture_1"), SubResource("AtlasTexture_2"), SubResource("AtlasTexture_1"), SubResource("AtlasTexture_2")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.35, 2.5, 4.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69), Vector2(-23, -69)]
+}
+metadata/properties = {}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j0kw7"]
+_data = {
+&"qBlue": SubResource("Animation_f7fm5"),
+&"say0": SubResource("Animation_hgafs"),
+&"say1": SubResource("Animation_t3wlf"),
+&"stand": SubResource("Animation_yorgu")
+}
+
+[node name="Npc0900001" type="Node2D" unique_id=497504399]
+script = ExtResource("1_rdd6g")
+actions = Array[StringName]([&"say0", &"say1", &"qBlue"])
+action_speeches = [["Do you need any help related to Manager activities?", ""], ["Do you need any help related to Manager activities?", ""], []]
+special_action_count = 1
+speeches = Array[String](["Do you need any help related to Manager activities?"])
+info = {
+"dcMark": 1,
+"link": "9010000",
+"script": {
+"0": {
+"script": "GMRoom"
+}
+},
+"speak": {
+"0": "n0"
+}
+}
+template_id = 900001
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1236059397]
+texture = SubResource("AtlasTexture_1")
+centered = false
+offset = Vector2(-23, -69)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1793141917]
+libraries/ = SubResource("AnimationLibrary_j0kw7")

@@ -375,6 +375,10 @@ Differences that are **deliberate** are in `intentional-differences.md` instead.
 * **Permanent event quests (2026-10-25)**: their scripts are server-side and CW-only, so the stand-ins follow each
   quest's own text and reward summary.
   - Their 2026 date windows are ignored.
+  - New Year's Celebration (500030) stays open after January 1. [Nexon's event notes](https://www.nexon.com/maplestory/news/update/49578/updated-12-9-december-update-hearth-and-hollow-patch-notes)
+    give the level, rewards, prices and limits. The clone applies the limits per character, gives one of each
+    firework, and lets the Maple Administrator send visitors to the hill. The exit uses the map's forced return
+    to Henesys. The scope of the limits, travel dialogs and exit destination are unconfirmed.
   - The Marks We Leave Behind (600004-600010) is open only to accounts whose `beta` column is set, and to one
     character per account (the first to start it); CW ran it for everyone during its window (the user, 2026-10-27).
   - Arwen's chain (500000-500002) is dropped, by choice: its quests are skipped like the other events CW ran, and

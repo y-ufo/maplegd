@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://life/npc.gd" id="1_8l4kd"]
+[ext_resource type="Texture2D" path="res://assets_cw/npc/0900011.png" id="2_33jc2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2_33jc2")
+region = Rect2(1, 1, 78, 92)
+
+[sub_resource type="Animation" id="Animation_4byfc"]
+length = 0.18
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("AtlasTexture_1")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-39, -92)]
+}
+metadata/properties = {}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aq3kq"]
+_data = {
+&"stand": SubResource("Animation_4byfc")
+}
+
+[node name="Npc0900011" type="Node2D" unique_id=1487385263]
+script = ExtResource("1_8l4kd")
+speeches = Array[String](["We're the descendants of Vikings, kings of the sea."])
+info = {
+"script": {
+"0": {
+"script": "vikoon_900011"
+}
+},
+"speak": {
+"0": "n0"
+}
+}
+template_id = 900011
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=568035220]
+texture = SubResource("AtlasTexture_1")
+centered = false
+offset = Vector2(-39, -92)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=84440000]
+libraries/ = SubResource("AnimationLibrary_aq3kq")
