@@ -1,6 +1,10 @@
-"""Converts every item, equip, skin, hair and face the client has that the asset root doesn't, in batches.
+"""Converts missing maps, items, equips, skins, hair and faces in batches.
 
-    python -I convert_all_content.py "<your Classic World Data folder>" [--dry-run]
+    python -I convert_all_content.py "<your Classic World Data folder>" [--dry-run] [--skip-import]
+
+Maps come from the client's Map/Map images, including new maps without a repository scene.
+After adding maps, import images and missing tile textures with GODOT or godot on PATH.
+Use --skip-import if you handle the Godot steps separately.
 
 Run from this tools folder. What to convert is read out of the client itself, so this works from a fresh
 clone with nothing but a Classic World installation: the character parts are the images under
@@ -16,6 +20,9 @@ Each batch is one converter run, and a batch that fails is retried one entry at 
 image doesn't take the rest with it.
 """
 
+import os
+import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -64,8 +71,34 @@ def _names(file_system: WzFileSystem, path: str, depth: int) -> dict[int, str]:
     return found
 
 
-def client_content(client: str) -> tuple[list[str], list[int], list[int]]:
-    """What the client has to offer: avatar entries ("Hair:30000"), equip ids and other item ids."""
+def missing_maps(file_system: WzFileSystem, converted: Path) -> list[int]:
+    """Match the grouped and flat layouts supported by map_image_path, excluding canvas stores."""
+    found: set[int] = set()
+    for path in file_system.image_paths("Map/Map/"):
+        match = re.fullmatch(r"Map/Map/(?:Map(\d)/)?(\d{9})\.img", path)
+        if match and match[1] in (None, match[2][0]):
+            found.add(int(match[2]))
+    return sorted(found - ids(converted))
+
+
+def import_maps() -> int:
+    """Import new art without replacing editable map scenes."""
+    godot = shutil.which(os.environ.get("GODOT") or "godot")
+    if not godot:
+        print("Godot was not found. Finish the image and tile import steps in docs/converting-assets.md. "
+              "For future conversions, set GODOT to the executable before running this script.")
+        return 0
+    command = [godot, "--headless", "--path", str(ROOT / "src")]
+    for args in (["--import"], ["--script", "res://importer/import_map_scene.gd", "--",
+                                "res://assets_cw", "--tile-textures"]):
+        result = subprocess.run(command + args)
+        if result.returncode:
+            return result.returncode
+    return 0
+
+
+def client_content(client: str) -> tuple[list[str], list[int], list[int], list[int]]:
+    """Avatar entries, equip ids, other item ids, and missing map ids."""
     file_system = WzFileSystem(client, include_unreleased=False)
     equip_names: dict[int, str] = _names(file_system, "String/Eqp.img", 2)
     item_names: dict[int, str] = {}
@@ -110,18 +143,19 @@ def client_content(client: str) -> tuple[list[str], list[int], list[int]]:
             if child.name.isdigit() and valid(item_names.get(int(child.name))):
                 items.append(int(child.name))
         archive.release(path)
-    return sorted(set(avatar)), sorted(set(equips)), sorted(set(items))
+    maps = missing_maps(file_system, ASSETS / "map" / "map")
+    return sorted(set(avatar)), sorted(set(equips)), sorted(set(items)), maps
 
 
 def main() -> int:
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
-    client = sys.argv[1]
+    client = str(Path(sys.argv[1]).resolve())
     dry = "--dry-run" in sys.argv
 
     print("reading the client...", flush=True)
-    all_avatar, all_equips, all_items = client_content(client)
+    all_avatar, all_equips, all_items, maps = client_content(client)
     print(f"the client has {len(all_avatar)} avatar parts, {len(all_equips)} equips, {len(all_items)} items")
 
     converted_items = ids(ASSETS / "item")
@@ -135,7 +169,7 @@ def main() -> int:
     equips = [item_id for item_id in all_equips if item_id not in converted_items]
     others = [item_id for item_id in all_items if item_id not in converted_items and item_id not in PACKAGES]
 
-    print(f"to convert: {len(equips)} equips, {len(avatar)} avatar parts, {len(others)} items")
+    print(f"to convert: {len(equips)} equips, {len(avatar)} avatar parts, {len(others)} items, {len(maps)} maps")
     jobs: list[list[str]] = []
     for start in range(0, len(equips), BATCH):
         jobs.append(["--equips", *map(str, equips[start:start + BATCH])])
@@ -143,6 +177,8 @@ def main() -> int:
         jobs.append(["--avatar", *avatar[start:start + BATCH]])
     for start in range(0, len(others), BATCH):
         jobs.append(["--items", *map(str, others[start:start + BATCH])])
+    for start in range(0, len(maps), BATCH):
+        jobs.append(["--maps", *map(str, maps[start:start + BATCH])])
     broken: list[str] = []
     for number, job in enumerate(jobs, 1):
         print(f"batch {number}/{len(jobs)}: {job[0]} {len(job) - 1}", flush=True)
@@ -161,6 +197,8 @@ def main() -> int:
                 print(f"    skipped {entry}: {entry_tail}", flush=True)
     if broken:
         print(f"{len(broken)} broken entries skipped:", *broken, sep="\n  ")
+    if maps and not dry and "--skip-import" not in sys.argv:
+        return import_maps()
     return 0
 
 

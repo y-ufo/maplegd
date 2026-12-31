@@ -34,19 +34,17 @@ git pull
 If you edited `src/server_rules.cfg` (worlds, channels, HP/MP rolls), it is a tracked file and the pull will
 stop on it. Keep a copy of your version, let the pull take the repository's, then put your settings back.
 
-**3. Convert again — the same command as the first time**, not `reconvert_assets.py`. That script refreshes
-what the asset root already holds, which is right after a repack but will not bring in anything *new*: a
-patch's new maps, NPCs and mobs are only converted if you name them. The command in
-[converting-assets.md](converting-assets.md) reads the map ids from the repository's own scenes and the
-NPC, mob and UI ids from `tools/*.txt`, so it picks up whatever the patch added.
-
-Then the long tail — new items, equipment, hairs, faces and skins:
+**3. Pick up new content.** For new maps, items, equipment, hair, faces and skins, run from `tools/`:
 
 ```bash
 python -I convert_all_content.py "<your Data folder>"
 ```
 
-It converts only what the asset root is missing, so after an update it is quick.
+This discovers missing maps directly from the client, including their mobs and NPCs. For a map-only
+addition, you're done if Godot was found and both imports succeeded. Otherwise follow step 5.
+
+For a full client patch, also repeat the main conversion in [converting-assets.md](converting-assets.md)
+to refresh existing maps, UI and other changed assets. The missing-content scan skips existing IDs.
 
 **4. Rebuild the two client-derived tables.** Recipes and recurring quests change with the client:
 

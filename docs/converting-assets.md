@@ -112,17 +112,20 @@ what is missing.
   images changed.
 - `--no-ui` leaves the UI images and fonts alone, which is much faster when only content changed.
 
-## Everything else
+## Picking up missing maps and other content
 
-The command above brings in the maps, the UI, the skills, whichever items you named and the default
-character's look. To sweep up the long tail - every item, every piece of equipment, and every skin, hair
-and face the client has - run:
+From `tools/`, run this to pick up new maps, items, equipment, skins, hair and faces:
 
 ```bash
 python -I convert_all_content.py "<your Data folder>"
 ```
 
-It reads the client to find them (the images under `Character/<slot>/`, the skins at the root of
+The script scans `Map/Map/` in the client and converts maps missing from `src/assets_cw/map/map/`,
+including their art, music, mobs and NPCs. It leaves existing scenes alone. When it adds maps, it also
+runs the image import and tile texture steps above if `godot` is on PATH or `GODOT` points to the executable.
+Otherwise, run those steps manually. Use `--skip-import` to defer them, or `--dry-run` to preview the batches.
+
+For other content it reads the client (the images under `Character/<slot>/`, the skins at the root of
 `Character/`, and the numbered entries in the `Item/` images, keeping only the ones the `String` images
 give a real name), skips whatever the asset root
 already holds, and converts the rest in batches. A batch that fails is retried one entry at a time, so a
